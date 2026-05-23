@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cari Magang Yuk 🚀 - Dashboard Lowongan Magang</title>
+    <!-- Google Fonts: Outfit untuk tampilan premium & modern -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Custom Style Vanilla CSS -->
+    <style>
+        :root {
+            --bg-color: #080b11;
+            --card-bg: rgba(17, 24, 39, 0.7);
+            --card-border: rgba(255, 255, 255, 0.08);
+            --text-primary: #f3f4f6;
+            --text-secondary: #9ca3af;
+            --text-muted: #6b7280;
+            --primary-violet: #7c3aed;
+            --primary-cyan: #06b6d4;
+            --accent-grad: linear-gradient(135deg, #7c3aed 0%, #06b6d4 100%);
+            
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --danger-color: #ef4444;
+            
+            --font-main: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: var(--font-main);
+            min-height: 100vh;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(124, 58, 237, 0.1) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(6, 182, 212, 0.1) 0%, transparent 40%);
+            background-attachment: fixed;
+        }
+
+        /* Container & Grid System */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+
+        /* Header Dashboard */
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        header h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            background: var(--accent-grad);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+            letter-spacing: -1px;
+            animation: fadeInDown 0.8s ease;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            font-weight: 300;
+            animation: fadeInUp 0.8s ease 0.2s both;
+        }
+
+        /* Search & Filter - Glassmorphic Card */
+        .search-container {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 2rem;
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            margin-bottom: 2.5rem;
+            animation: fadeInUp 0.8s ease 0.4s both;
+        }
+
+        .search-row {
+            display: grid;
+            grid-template-columns: 1fr auto auto;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .search-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .input-group {
+            position: relative;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 1rem 1.25rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            color: var(--text-primary);
+            font-family: var(--font-main);
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .input-group input:focus {
+            border-color: var(--primary-cyan);
+            box-shadow: 0 0 10px rgba(6, 182, 212, 0.2);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .select-group select {
+            padding: 1rem 1.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            color: var(--text-primary);
+            font-family: var(--font-main);
+            font-size: 1rem;
+            outline: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f3f4f6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            background-size: 1.2em;
+            padding-right: 3rem;
+        }
+
+        .select-group select:focus {
+            border-color: var(--primary-cyan);
+            box-shadow: 0 0 10px rgba(6, 182, 212, 0.2);
+        }
+
+        /* Buttons styling */
+        .btn {
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            font-family: var(--font-main);
+            font-weight: 600;
+            font-size: 1rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: var(--accent-grad);
+            color: white;
+            box-shadow: 0 4px 15px rgba(124, 58, 237, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(124, 58, 237, 0.5);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        /* Filters checkbox row */
+        .filter-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .filter-title {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            font-size: 0.95rem;
+            user-select: none;
+        }
+
+        .checkbox-label input {
+            display: none;
+        }
+
+        .custom-checkbox {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--card-border);
+            border-radius: 6px;
+            display: inline-block;
+            position: relative;
+            transition: all 0.2s ease;
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .checkbox-label input:checked + .custom-checkbox {
+            background: var(--primary-cyan);
+            border-color: var(--primary-cyan);
+            box-shadow: 0 0 8px rgba(6, 182, 212, 0.4);
+        }
+
+        .checkbox-label input:checked + .custom-checkbox::after {
+            content: "✓";
+            position: absolute;
+            color: white;
+            font-size: 0.8rem;
+            font-weight: 900;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        /* Control Panel below filter (Total, View switch, Download buttons) */
+        .control-panel {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+            animation: fadeIn 0.8s ease 0.6s both;
+        }
+
+        .results-count {
+            color: var(--text-secondary);
+            font-size: 1rem;
+        }
+
+        .results-count span {
+            color: var(--primary-cyan);
+            font-weight: 600;
+        }
+
+        .view-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .view-switch {
+            display: flex;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--card-border);
+            border-radius: 10px;
+            padding: 3px;
+        }
+
+        .switch-btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            background: transparent;
+            color: var(--text-secondary);
+            cursor: pointer;
+            border-radius: 8px;
+            font-family: var(--font-main);
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: all 0.25s ease;
+        }
+
+        .switch-btn.active {
+            background: var(--primary-violet);
+            color: white;
+            box-shadow: 0 2px 8px rgba(124, 58, 237, 0.3);
+        }
+
+        .btn-outline {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--card-border);
+            color: var(--text-primary);
+            padding: 0.5rem 1rem;
+            font-size: 0.9rem;
+            border-radius: 10px;
+        }
+
+        .btn-outline:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: var(--text-secondary);
+        }
+
+        /* Grid View: Card Design */
+        .jobs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        @media (max-width: 480px) {
+            .jobs-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .job-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 1.5rem;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .job-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--accent-grad);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .job-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(6, 182, 212, 0.3);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .job-card:hover::before {
+            opacity: 1;
+        }
+
+        .card-header {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.25rem;
+            align-items: flex-start;
+        }
+
+        .company-logo {
+            width: 50px;
+            height: 50px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--card-border);
+            object-fit: contain;
+            padding: 4px;
+            flex-shrink: 0;
+        }
+
+        .logo-placeholder {
+            width: 100%;
+            height: 100%;
+            border-radius: 8px;
+            background: var(--accent-grad);
+            color: white;
+            font-weight: 800;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .header-info {
+            flex-grow: 1;
+            min-width: 0; /* Mengatasi text overflow */
+        }
+
+        .job-title {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.25rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .company-name {
+            font-size: 0.95rem;
+            color: var(--primary-cyan);
+            font-weight: 500;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .card-body {
+            margin-bottom: 1.5rem;
+        }
+
+        .info-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-right: 0.75rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .info-tag svg {
+            width: 14px;
+            height: 14px;
+            stroke: currentColor;
+            fill: none;
+        }
+
+        .badges-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .badge-wfh {
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--success-color);
+            border: 1px solid rgba(16, 185, 129, 0.25);
+        }
+
+        .badge-hybrid {
+            background: rgba(245, 158, 11, 0.15);
+            color: var(--warning-color);
+            border: 1px solid rgba(245, 158, 11, 0.25);
+        }
+
+        .badge-onsite {
+            background: rgba(156, 163, 175, 0.15);
+            color: var(--text-secondary);
+            border: 1px solid rgba(156, 163, 175, 0.25);
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid var(--card-border);
+            padding-top: 1rem;
+            margin-top: auto;
+        }
+
+        .job-salary {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .btn-sm {
+            padding: 0.5rem 1rem;
+            font-size: 0.85rem;
+            border-radius: 8px;
+        }
+
+        /* Table View Styling */
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            margin-bottom: 2rem;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            display: none; /* Default grid, table tersembunyi */
+        }
+
+        .job-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        .job-table th {
+            padding: 1.25rem 1.5rem;
+            background: rgba(255, 255, 255, 0.03);
+            border-bottom: 1px solid var(--card-border);
+            color: var(--text-secondary);
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .job-table td {
+            padding: 1.25rem 1.5rem;
+            border-bottom: 1px solid var(--card-border);
+            font-size: 0.95rem;
+            vertical-align: middle;
+        }
+
+        .job-table tr:hover {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .job-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .tbl-title-col {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-weight: 600;
+        }
+
+        /* Loading Spinner */
+        .loader-container {
+            display: none; /* Hidden by default */
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 4rem 0;
+            width: 100%;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 3px solid rgba(6, 182, 212, 0.1);
+            border-radius: 50%;
+            border-top-color: var(--primary-cyan);
+            animation: spin 1s ease-in-out infinite;
+            margin-bottom: 1rem;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Empty State */
+        .empty-state {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 4rem 2rem;
+            text-align: center;
+            border: 1px dashed var(--card-border);
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.01);
+        }
+
+        .empty-state svg {
+            width: 60px;
+            height: 60px;
+            stroke: var(--text-muted);
+            fill: none;
+            margin-bottom: 1rem;
+        }
+
+        .empty-state h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .empty-state p {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            max-width: 400px;
+        }
+
+        /* Modal Pop Up - Detailed View */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-overlay.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-card {
+            background: #0f172a;
+            border: 1px solid var(--card-border);
+            width: 90%;
+            max-width: 750px;
+            max-height: 85vh;
+            border-radius: 24px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            transform: scale(0.9);
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            overflow: hidden;
+        }
+
+        .modal-overlay.open .modal-card {
+            transform: scale(1);
+        }
+
+        .modal-header {
+            padding: 1.5rem 2rem;
+            border-bottom: 1px solid var(--card-border);
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 1.5rem;
+        }
+
+        .modal-close-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--card-border);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: var(--text-primary);
+            transition: all 0.2s ease;
+        }
+
+        .modal-close-btn:hover {
+            background: var(--danger-color);
+            color: white;
+            border-color: var(--danger-color);
+        }
+
+        .modal-body {
+            padding: 2rem;
+            overflow-y: auto;
+            flex-grow: 1;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .modal-section {
+            margin-bottom: 1.75rem;
+        }
+
+        .modal-section h4 {
+            color: var(--text-primary);
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            border-left: 3px solid var(--primary-cyan);
+            padding-left: 0.5rem;
+        }
+
+        /* Formatting deskripsi HTML */
+        .modal-body ul {
+            margin-left: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .modal-body li {
+            margin-bottom: 0.25rem;
+        }
+
+        .modal-footer {
+            padding: 1.5rem 2rem;
+            border-top: 1px solid var(--card-border);
+            display: flex;
+            justify-content: flex-end;
+            gap: 1rem;
+        }
+
+        /* Keyframes */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1>Cari Magang Yuk 🚀</h1>
+            <p>Dashboard Interaktif Pencarian Lowongan Magang Terkini di Indonesia</p>
+        </header>
+
+        <!-- Search & Filter Card -->
+        <div class="search-container">
+            <div class="search-row">
+                <div class="input-group">
+                    <input type="text" id="search-keyword" placeholder="Cari bidang atau posisi magang (misal: Software, Marketing, Designer)...">
+                </div>
+                <div class="select-group">
+                    <select id="search-limit">
+                        <option value="15">Maksimal 15 Data</option>
+                        <option value="30">Maksimal 30 Data</option>
+                        <option value="50">Maksimal 50 Data</option>
+                        <option value="100">Maksimal 100 Data</option>
+                    </select>
+                </div>
+                <div>
+                    <button class="btn btn-primary" id="btn-search" onclick="performSearch()">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-search"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                        Cari Magang
+                    </button>
+                </div>
+            </div>
+            
+            <div class="filter-row">
+                <span class="filter-title">Filter Tipe Kerja:</span>
+                
+                <label class="checkbox-label">
+                    <input type="checkbox" id="filter-wfh" checked>
+                    <span class="custom-checkbox"></span>
+                    Remote / WFH
+                </label>
+                
+                <label class="checkbox-label">
+                    <input type="checkbox" id="filter-hybrid" checked>
+                    <span class="custom-checkbox"></span>
+                    Hybrid
+                </label>
+                
+                <label class="checkbox-label">
+                    <input type="checkbox" id="filter-onsite" checked>
+                    <span class="custom-checkbox"></span>
+                    Onsite / WFO
+                </label>
+            </div>
+        </div>
+
+        <!-- Control Panel -->
+        <div class="control-panel" id="control-panel" style="display: none;">
+            <div class="results-count">
+                Ditemukan <span id="count-value">0</span> lowongan magang
+            </div>
+            <div class="view-actions">
+                <div class="view-switch">
+                    <button class="switch-btn active" id="btn-grid-view" onclick="switchView('grid')">Grid</button>
+                    <button class="switch-btn" id="btn-table-view" onclick="switchView('table')">Tabel</button>
+                </div>
+                <button class="btn btn-outline" onclick="exportData('csv')">Unduh CSV</button>
+                <button class="btn btn-outline" onclick="exportData('json')">Unduh JSON</button>
+            </div>
+        </div>
+
+        <!-- Loading State -->
+        <div class="loader-container" id="loader">
+            <div class="spinner"></div>
+            <p style="color: var(--text-secondary)">Sedang mengambil lowongan magang terbaru...</p>
+        </div>
+
+        <!-- Jobs Grid View -->
+        <div class="jobs-grid" id="jobs-grid"></div>
+
+        <!-- Jobs Table View -->
+        <div class="table-responsive" id="jobs-table-container">
+            <table class="job-table">
+                <thead>
+                    <tr>
+                        <th style="width: 5%">No</th>
+                        <th>Posisi Magang</th>
+                        <th>Perusahaan</th>
+                        <th>Lokasi</th>
+                        <th>Tipe Kerja</th>
+                        <th>Gaji</th>
+                        <th>Tanggal Rilis</th>
+                        <th style="width: 10%">Aksi</th>
+                    </tr>
+                </thead>
+                <tbody id="jobs-table-body"></tbody>
+            </table>
+        </div>
+
+        <!-- Empty State -->
+        <div class="empty-state" id="empty-state">
+            <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="8" y1="12" x2="16" y2="12"></line></svg>
+            <h3>Belum ada hasil pencarian</h3>
+            <p>Masukkan kata kunci pencarian Anda atau langsung klik tombol "Cari Magang" untuk menampilkan hasil.</p>
+        </div>
+    </div>
+
+    <!-- Modal Detail View -->
+    <div class="modal-overlay" id="job-modal" onclick="closeDetailModal(event)">
+        <div class="modal-card" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <div style="display: flex; gap: 1.25rem; align-items: center;">
+                    <img id="modal-logo" class="company-logo" src="" alt="" style="width: 55px; height: 55px;">
+                    <div>
+                        <h2 id="modal-title" style="font-size: 1.4rem; font-weight: 700; color: var(--text-primary); margin-bottom: 0.25rem;">Posisi</h2>
+                        <span id="modal-company" style="font-size: 1.05rem; font-weight: 600; color: var(--primary-cyan);">Perusahaan</span>
+                    </div>
+                </div>
+                <button class="modal-close-btn" onclick="closeDetailModal(force=true)">✕</button>
+            </div>
+            
+            <div class="modal-body">
+                <div class="modal-section" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <div>
+                        <span style="font-size: 0.85rem; color: var(--text-muted);">LOKASI</span>
+                        <p id="modal-location" style="font-weight: 500; color: var(--text-primary);"></p>
+                    </div>
+                    <div>
+                        <span style="font-size: 0.85rem; color: var(--text-muted);">GAJI</span>
+                        <p id="modal-salary" style="font-weight: 500; color: var(--text-primary);"></p>
+                    </div>
+                    <div>
+                        <span style="font-size: 0.85rem; color: var(--text-muted);">TIPE KONTRAK</span>
+                        <p id="modal-tenure" style="font-weight: 500; color: var(--text-primary);"></p>
+                    </div>
+                    <div>
+                        <span style="font-size: 0.85rem; color: var(--text-muted);">TANGGAL RILIS</span>
+                        <p id="modal-date" style="font-weight: 500; color: var(--text-primary);"></p>
+                    </div>
+                </div>
+                
+                <div class="modal-section" id="modal-section-desc">
+                    <h4>Deskripsi Pekerjaan</h4>
+                    <div id="modal-desc" style="font-size: 0.95rem;"></div>
+                </div>
+                
+                <div class="modal-section" id="modal-section-qual">
+                    <h4>Persyaratan & Kualifikasi</h4>
+                    <div id="modal-qual" style="font-size: 0.95rem;"></div>
+                </div>
+            </div>
+            
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="closeDetailModal(force=true)">Batal</button>
+                <a id="modal-apply-btn" class="btn btn-primary" href="" target="_blank">Lamar di Kalibrr 🚀</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Logika Frontend JavaScript -->
+    <script>
+        let currentJobs = [];
+        let activeView = 'grid'; // grid atau table
+
+        // Perform AJAX search request
+        function performSearch() {
+            const keyword = document.getElementById('search-keyword').value.trim();
+            const limit = document.getElementById('search-limit').value;
+            const wfh = document.getElementById('filter-wfh').checked;
+            const hybrid = document.getElementById('filter-hybrid').checked;
+            const onsite = document.getElementById('filter-onsite').checked;
+
+            // Show Loader, Hide Grid/Table/EmptyState/ControlPanel
+            document.getElementById('loader').style.display = 'flex';
+            document.getElementById('jobs-grid').style.display = 'none';
+            document.getElementById('jobs-table-container').style.display = 'none';
+            document.getElementById('empty-state').style.display = 'none';
+            document.getElementById('control-panel').style.display = 'none';
+
+            // Construct API Query
+            const queryParams = new URLSearchParams({
+                keyword: keyword,
+                limit: limit,
+                wfh: wfh,
+                hybrid: hybrid,
+                onsite: onsite
+            });
+
+            fetch(`/api/search?${queryParams.toString()}`)
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById('loader').style.display = 'none';
+                    currentJobs = data.jobs || [];
+
+                    if (currentJobs.length === 0) {
+                        document.getElementById('empty-state').style.display = 'flex';
+                        document.getElementById('empty-state').querySelector('h3').innerText = 'Tidak Ditemukan Hasil';
+                        document.getElementById('empty-state').querySelector('p').innerText = 'Silakan coba ubah kata kunci atau aktifkan filter tipe pekerjaan lain.';
+                    } else {
+                        // Show control panel
+                        document.getElementById('control-panel').style.display = 'flex';
+                        document.getElementById('count-value').innerText = currentJobs.length;
+                        
+                        // Render data
+                        renderGrid(currentJobs);
+                        renderTable(currentJobs);
+                        
+                        // Switch to current active view
+                        switchView(activeView);
+                    }
+                })
+                .catch(error => {
+                    document.getElementById('loader').style.display = 'none';
+                    document.getElementById('empty-state').style.display = 'flex';
+                    document.getElementById('empty-state').querySelector('h3').innerText = 'Error Mengambil Data';
+                    document.getElementById('empty-state').querySelector('p').innerText = 'Terjadi kesalahan sistem saat menghubungi backend server.';
+                    console.error('API Error:', error);
+                });
+        }
+
+        // Render Card Grid View
+        function renderGrid(jobs) {
+            const grid = document.getElementById('jobs-grid');
+            grid.innerHTML = '';
+
+            jobs.forEach(job => {
+                const card = document.createElement('div');
+                card.className = 'job-card';
+
+                // Logo
+                let logoHtml = '';
+                if (job.company_logo) {
+                    logoHtml = `<img class="company-logo" src="${job.company_logo}" alt="${job.company_name} Logo">`;
+                } else {
+                    const initial = job.company_name ? job.company_name.charAt(0) : '?';
+                    logoHtml = `<div class="company-logo"><div class="logo-placeholder">${initial}</div></div>`;
+                }
+
+                // Badges
+                let typeBadge = '';
+                if (job.is_work_from_home) {
+                    typeBadge = '<span class="badge badge-wfh">Remote / WFH</span>';
+                } else if (job.is_hybrid) {
+                    typeBadge = '<span class="badge badge-hybrid">Hybrid</span>';
+                } else {
+                    typeBadge = '<span class="badge badge-onsite">Onsite</span>';
+                }
+
+                card.innerHTML = `
+                    <div>
+                        <div class="card-header">
+                            ${logoHtml}
+                            <div class="header-info">
+                                <h3 class="job-title" title="${job.title}">${job.title}</h3>
+                                <p class="company-name" title="${job.company_name}">${job.company_name}</p>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="info-tag">
+                                <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                                <span>${job.location}</span>
+                            </div>
+                            <div class="info-tag">
+                                <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                                <span>${job.date}</span>
+                            </div>
+                            <div class="badges-row">
+                                ${typeBadge}
+                                <span class="badge" style="background: rgba(124, 58, 237, 0.15); color: #c084fc; border: 1px solid rgba(124, 58, 237, 0.25);">${job.tenure}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <span class="job-salary">${job.salary}</span>
+                        <button class="btn btn-primary btn-sm" onclick="openDetailModal(${job.id})">Lihat Detail</button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // Render Table View
+        function renderTable(jobs) {
+            const tbody = document.getElementById('jobs-table-body');
+            tbody.innerHTML = '';
+
+            jobs.forEach(job => {
+                const tr = document.createElement('tr');
+
+                // Logo & Title
+                let logoHtml = '';
+                if (job.company_logo) {
+                    logoHtml = `<img class="company-logo" src="${job.company_logo}" alt="" style="width:32px; height:32px; margin-right:0.5rem; flex-shrink:0;">`;
+                } else {
+                    const initial = job.company_name ? job.company_name.charAt(0) : '?';
+                    logoHtml = `<div class="company-logo" style="width:32px; height:32px; margin-right:0.5rem; flex-shrink:0;"><div class="logo-placeholder" style="font-size:0.8rem;">${initial}</div></div>`;
+                }
+
+                // Badges
+                let typeBadge = '';
+                if (job.is_work_from_home) {
+                    typeBadge = '<span class="badge badge-wfh">Remote</span>';
+                } else if (job.is_hybrid) {
+                    typeBadge = '<span class="badge badge-hybrid">Hybrid</span>';
+                } else {
+                    typeBadge = '<span class="badge badge-onsite">Onsite</span>';
+                }
+
+                tr.innerHTML = `
+                    <td>${job.no}</td>
+                    <td>
+                        <div class="tbl-title-col">
+                            ${logoHtml}
+                            <span title="${job.title}">${job.title}</span>
+                        </div>
+                    </td>
+                    <td class="company-name" title="${job.company_name}">${job.company_name}</td>
+                    <td>${job.location}</td>
+                    <td>${typeBadge}</td>
+                    <td style="font-weight: 500;">${job.salary}</td>
+                    <td>${job.date}</td>
+                    <td>
+                        <button class="btn btn-primary btn-sm" onclick="openDetailModal(${job.id})">Detail</button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        // Switch View: Grid vs Table
+        function switchView(view) {
+            activeView = view;
+            const grid = document.getElementById('jobs-grid');
+            const table = document.getElementById('jobs-table-container');
+            const btnGrid = document.getElementById('btn-grid-view');
+            const btnTable = document.getElementById('btn-table-view');
+
+            if (view === 'grid') {
+                grid.style.display = 'grid';
+                table.style.display = 'none';
+                btnGrid.classList.add('active');
+                btnTable.classList.remove('active');
+            } else {
+                grid.style.display = 'none';
+                table.style.display = 'block';
+                btnGrid.classList.remove('active');
+                btnTable.classList.add('active');
+            }
+        }
+
+        // Open Detail Modal
+        function openDetailModal(jobId) {
+            const job = currentJobs.find(j => j.id === jobId);
+            if (!job) return;
+
+            // Set Title, Company, Location, Date, Salary
+            document.getElementById('modal-title').innerText = job.title;
+            document.getElementById('modal-company').innerText = job.company_name;
+            document.getElementById('modal-location').innerText = job.location;
+            document.getElementById('modal-salary').innerText = job.salary;
+            document.getElementById('modal-tenure').innerText = job.tenure;
+            document.getElementById('modal-date').innerText = job.date;
+            
+            // Set Logo
+            const modalLogo = document.getElementById('modal-logo');
+            if (job.company_logo) {
+                modalLogo.src = job.company_logo;
+                modalLogo.style.display = 'block';
+            } else {
+                modalLogo.style.display = 'none';
+            }
+
+            // Description HTML
+            const descSec = document.getElementById('modal-section-desc');
+            if (job.description && job.description.trim() !== '') {
+                descSec.style.display = 'block';
+                document.getElementById('modal-desc').innerHTML = job.description;
+            } else {
+                descSec.style.display = 'none';
+            }
+
+            // Qualifications HTML
+            const qualSec = document.getElementById('modal-section-qual');
+            if (job.qualifications && job.qualifications.trim() !== '') {
+                qualSec.style.display = 'block';
+                document.getElementById('modal-qual').innerHTML = job.qualifications;
+            } else {
+                qualSec.style.display = 'none';
+            }
+
+            // Link Lamar
+            document.getElementById('modal-apply-btn').href = job.url;
+
+            // Show Modal Overlay
+            document.getElementById('job-modal').classList.add('open');
+        }
+
+        // Close Detail Modal
+        function closeDetailModal(event, force = false) {
+            if (force || event.target === document.getElementById('job-modal')) {
+                document.getElementById('job-modal').classList.remove('open');
+            }
+        }
+
+        // Export Data client-side
+        function exportData(format) {
+            if (currentJobs.length === 0) return;
+
+            if (format === 'json') {
+                // Compile JSON export
+                const exportJobs = currentJobs.map(j => ({
+                    "No": j.no,
+                    "Judul Lowongan": j.title,
+                    "Perusahaan": j.company_name,
+                    "Lokasi": j.location,
+                    "Remote/WFH": j.is_work_from_home ? "Ya" : "Tidak",
+                    "Hybrid": j.is_hybrid ? "Ya" : "Tidak",
+                    "Tipe Kontrak": j.tenure,
+                    "Gaji": j.salary,
+                    "Tanggal Rilis": j.date,
+                    "Link Pendaftaran": j.url,
+                    "Persyaratan": j.clean_qualifications,
+                    "Deskripsi": j.clean_description
+                }));
+
+                const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(exportJobs, null, 4));
+                const downloadAnchor = document.createElement('a');
+                downloadAnchor.setAttribute("href", dataStr);
+                downloadAnchor.setAttribute("download", "lowongan_magang.json");
+                document.body.appendChild(downloadAnchor);
+                downloadAnchor.click();
+                downloadAnchor.remove();
+
+            } else if (format === 'csv') {
+                // Compile CSV export
+                const headers = ["No", "Judul Lowongan", "Perusahaan", "Lokasi", "Remote/WFH", "Hybrid", "Tipe Kontrak", "Gaji", "Tanggal Rilis", "Link Pendaftaran", "Persyaratan", "Deskripsi"];
+                
+                let csvContent = "data:text/csv;charset=utf-8,\uFEFF"; // Tambah BOM untuk deteksi Excel UTF-8
+                
+                // Write Header Row
+                csvContent += headers.map(h => `"${h.replace(/"/g, '""')}"`).join(",") + "\n";
+                
+                // Write Data Rows
+                currentJobs.forEach(j => {
+                    const row = [
+                        j.no,
+                        j.title,
+                        j.company_name,
+                        j.location,
+                        j.is_work_from_home ? "Ya" : "Tidak",
+                        j.is_hybrid ? "Ya" : "Tidak",
+                        j.tenure,
+                        j.salary,
+                        j.date,
+                        j.url,
+                        j.clean_qualifications,
+                        j.clean_description
+                    ];
+                    csvContent += row.map(v => `"${(v + '').replace(/"/g, '""')}"`).join(",") + "\n";
+                });
+
+                const encodedUri = encodeURI(csvContent);
+                const downloadAnchor = document.createElement('a');
+                downloadAnchor.setAttribute("href", encodedUri);
+                downloadAnchor.setAttribute("download", "lowongan_magang.csv");
+                document.body.appendChild(downloadAnchor);
+                downloadAnchor.click();
+                downloadAnchor.remove();
+            }
+        }
+    </script>
+</body>
+</html>
